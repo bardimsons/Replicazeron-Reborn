@@ -5,6 +5,7 @@
 > The firmware (`.bin`) and wiring configuration in this repository are **designed and compiled exclusively for the STM32F103C8T6 (Blue Pill) microcontroller board**. **Do not** flash this binary to any other MCU (RP2040, Pro Micro/ATmega32U4, STM32F4, Black Pill, etc.).
 
 **STM32Cube HAL + TinyUSB (`stm32_fsdev`)** firmware and **WebHID Configurator** for the 24-key + 5-way tactile switch + analog thumbstick ergonomic gaming keypad built on the **STM32F103C8T6 Blue Pill**.
+**WebHID URL:** https://bardimsons.github.io/Replicazeron-Reborn/
 
 ---
 

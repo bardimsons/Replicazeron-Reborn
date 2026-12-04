@@ -74,13 +74,21 @@ Download the pre-compiled firmware binary: [`firmware/replicazeron_reborn.bin`](
 ### First-Time Setup (Blank Blue Pill Without Maple Bootloader)
 
 This `.bin` file is compiled for application offset **`0x08002000`** to run on top of the **Maple DFU Bootloader (8 KB)** at `0x08000000`.
-If your STM32F103 Blue Pill does not yet have the Maple DFU Bootloader (`1eaf:0003`), flash a Maple bootloader (such as `generic_boot20_pc13.bin`) once to `0x08000000` using an ST-Link programmer or USB-to-TTL (`BOOT0=1`).
+Because the STM32F103 does **not** have a factory USB DFU bootloader in ROM (the built-in `BOOT0=1, BOOT1=0` ROM mode only supports USART1 serial on `PA9`/`PA10`), a blank Blue Pill must have a Maple bootloader (such as `generic_boot20_pc13.bin`) flashed **once** to `0x08000000` using an ST-Link programmer (`SWD`) or a USB-to-TTL adapter (`BOOT0=1, BOOT1=0`).
 
 ### Entering DFU Bootloader Mode (`1eaf:0003`)
 
-Use either method:
-1. **Via WebHID:** While connected, click the **DFU** button in the top-right header.
-2. **Via Hardware Bootmagic:** Unplug USB, **hold the `Esc` key (`PA7` × `PA15` / `col_0` × `row_0`)**, and plug the USB cable back in.
+Use whichever method applies to your board state:
+
+1. **Via `BOOT1` Jumper — No Application Firmware Required (Requires Maple Bootloader at `0x08000000`):**
+   Use this for first-time `.bin` flashing (when `replicazeron_reborn.bin` is not installed yet) or to recover a board running other/unresponsive firmware:
+   - Keep **`BOOT0 = 0`** and set the **`BOOT1` (`PB2`) jumper to `1`**.
+   - Plug in the USB cable (or press **`RESET`**). On `generic_boot20_pc13.bin`, `BOOT1=1` holds the MCU in Perpetual DFU Mode (`1eaf:0003`)—and if `0x08002000` is completely empty, Maple DFU will also stay in DFU mode automatically.
+   - After flashing with `dfu-util`, **move `BOOT1` back to `0`** and press **`RESET`** (or replug USB) so the Blue Pill boots into the keypad firmware instead of staying in DFU.
+2. **Via Hardware Bootmagic (Requires this firmware already installed):**
+   Unplug USB, **hold the `Esc` key (`PA7` × `PA15` / `col_0` × `row_0`)**, and plug the USB cable back in.
+3. **Via WebHID (Requires this firmware already installed):**
+   While connected, click the **DFU** button in the top-right header.
 
 ### Flashing with `dfu-util`
 

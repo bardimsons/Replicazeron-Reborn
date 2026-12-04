@@ -115,7 +115,7 @@ Open the WebHID Configurator directly in a Chromium-based desktop browser (**Goo
 - **Test Matrix Key:** Toggle **Test Matrix Key** to test physical switches live using STM32 hardware telemetry without opening remap modals. Click **Pins** to overlay matrix coordinates (`C0:R0`, etc.).
 
 ### C. **SETTING** Tab (Thumbstick & Calibration)
-- **Stick Modes:** Choose **WASD (8-Way)**, **4-Way Cardinal**, **CAD Orbit-Pan**, or **Native Joystick** (**XInput Xbox 360** `0x1BAD:0xF016` / **DirectInput** `0x1209:0x2732`). Switching between XInput and DirectInput automatically re-enumerates the USB device.
+- **Stick Modes:** Choose **WASD (8-Way)**, **4-Way Cardinal**, **CAD Orbit-Pan**, or **Native Joystick** (XInput Xbox 360 / DirectInput). Switching between XInput and DirectInput automatically re-enumerates the USB device.
 - **Calibration & Tuning:** Use **Calibrate Stick** to record resting center and full circular travel extents to STM32 Flash EEPROM, adjust `Mount Angle`, `Deadzone`, `Outer Deadzone`, `Response Curve`, `Spring Center`, `ADC Filter`, `Invert X / Invert Y`, and monitor the live **Circularity Test** (**Circular Gate** active by default).
 
 ### D. **MACRO** Tab (Flash EEPROM Timeline Editor)

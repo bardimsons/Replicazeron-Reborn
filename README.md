@@ -70,8 +70,10 @@ Download the pre-compiled firmware binary: [`firmware/replicazeron_reborn.bin`](
 | Region | Flash Address Range | Size | Purpose |
 | :--- | :--- | :--- | :--- |
 | Maple DFU Bootloader | `0x08000000 – 0x08001FFF` | 8 KB | DFU Bootloader (`1eaf:0003`) |
-| Application Firmware | `0x08002000 – 0x0800F7FF` | 54 KB | `firmware/replicazeron_reborn.bin` (`VECT_TAB_OFFSET=0x2000U`) |
-| Emulated Flash EEPROM | `0x0800F800 – 0x0800FFFF` | 2 KB | Ping-pong persistent storage (Pages 62 & 63, CRC32) |
+| Application Firmware | `0x08002000 – 0x0800EFFF` | 52 KB | `firmware/replicazeron_reborn.bin` (`VECT_TAB_OFFSET=0x2000U`, 53,248 B max) |
+| Emulated Flash EEPROM | `0x0800F000 – 0x0800FFFF` | 4 KB | Ping-pong `2 × 2 KB` storage (Slot A: Pages 60–61 `0x0800F000`, Slot B: Pages 62–63 `0x0800F800`, `VTX3` + CRC32) |
+
+> **Firmware Upgrade Reset Behavior:** Each EEPROM slot (`VTX3`) records an application Flash CRC32 build signature (`fw_build_sig`). Whenever a newly compiled `.bin` is flashed (including upgrades from older `VTX1`/`VTX2` layouts), settings automatically reset to factory defaults on first boot to prevent stale keymap/macro corruption.
 
 ### First-Time Setup (Blank Blue Pill Without Maple Bootloader)
 
@@ -129,5 +131,10 @@ Open the WebHID Configurator directly in a Chromium-based desktop browser (**Goo
 - **Calibration & Tuning:** Use **Calibrate Stick** to record resting center and full circular travel extents to STM32 Flash EEPROM, adjust `Mount Angle`, `Deadzone`, `Outer Deadzone`, `Response Curve`, `Spring Center`, `ADC Filter`, `Invert X / Invert Y`, and monitor the live **Circularity Test** (**Circular Gate** active by default).
 
 ### D. **MACRO** Tab (Flash EEPROM Timeline Editor)
-- Edit up to 4 hardware macro slots (`Macro #1` – `Macro #4`), each supporting up to **20 steps** (`+ Press`, `+ Wait`, `+ Release`) and a custom name (up to 23 characters).
-- Click **Save** at the bottom-right corner of the Macro Timeline panel to write your edited sequence and name directly to **STM32 Flash EEPROM** (all data is stored on the microcontroller without using browser `localStorage`).
+- Edit up to 4 hardware macro slots (`Macro #1` – `Macro #4`), each supporting up to **100 steps** (`Record`, `Clear All`, `+ Press`, `+ Wait`, `+ Release`) and a custom name (up to 23 characters).
+- In the **Action Mode Modal → Macro** tab, configure each macro slot's playback behavior using 4 mutually toggleable cycle options (stopping any looping macro immediately stops execution and releases all held keys):
+  - **Cycle until button release:** Repeats continuously while the assigned macro key is held down.
+  - **Cycle until other button clicked:** Repeats until any other keypad switch / thumbstick click is pressed (or pressing the same macro key stops it immediately).
+  - **Cycle toggle:** Starts on press and stops/releases on the next press of the macro key.
+  - **Cycle times:** Repeats a configurable number of cycles (`1–255`), defaulting to single-shot (`Once`) when all 4 cycle toggles are off.
+- Click **Save** at the bottom-right corner of the Macro Timeline panel (or **Done** in the Action Mode Modal) to write your edited sequence, name, and cycle options directly to **STM32 Flash EEPROM** (all data is stored on the microcontroller without using browser `localStorage`).
